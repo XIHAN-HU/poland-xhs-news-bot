@@ -3,214 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#DC143C" />
   <title>波兰观察日记 · 封面生成器</title>
   <style>
-    :root {
-      --bg: #f4f5f7;
-      --card: #ffffff;
-      --text: #18181b;
-      --muted: #71717a;
-      --border: #e4e4e7;
-      --primary: #dc143c;
-    }
+    :root { --bg: #f4f5f7; --card: #fff; --text: #18181b; --muted: #71717a; --border: #e4e4e7; --primary: #dc143c; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .app {
-      width: 100%;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 960px) {
-      .app {
-        padding: 24px;
-        grid-template-columns: 360px 1fr;
-        gap: 24px;
-        align-items: start;
-      }
-    }
-    .preview-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
-    }
-    .preview-img {
-      width: 62%;
-      max-width: 240px;
-      height: auto;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      display: block;
-      margin: 0 auto;
-    }
-    @media (min-width: 960px) {
-      .preview-img {
-        width: 100%;
-        max-width: 320px;
-      }
-    }
-    .preview-tip {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 8px 0 0;
-    }
-    .controls-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
-    }
-    h1 {
-      font-size: 18px;
-      margin: 0 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .badge-size {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: #fff1f2;
-      padding: 4px 9px;
-      border-radius: 99px;
-    }
-    .field { margin-bottom: 16px; }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #3f3f46;
-    }
-    label span.val-tag {
-      font-weight: 600;
-      color: var(--primary);
-      font-size: 12px;
-    }
-    input[type="text"], textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #fafafa;
-      color: var(--text);
-    }
-    input[type="text"]:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--primary);
-      height: 28px;
-      margin: 0;
-    }
-    textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 5px;
-      line-height: 1.4;
-    }
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-    .pill {
-      padding: 7px 11px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: #fafafa;
-      font-size: 13px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-    .theme-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .theme-btn {
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-    .theme-btn.active {
-      border-color: var(--primary);
-      background: #fff1f2;
-      color: var(--primary);
-    }
-    .btn-download {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-      box-shadow: 0 4px 12px rgba(220, 20, 60, 0.25);
-    }
-    .btn-download:active { transform: scale(0.99); }
-    canvas { display: none; }
+    html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+    .app { width: 100%; max-width: 1060px; margin: 0 auto; padding: 12px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 960px) { .app { padding: 24px; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; } }
+    .preview-card, .controls-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+    .preview-card { text-align: center; }
+    #coverCanvas { display: block; width: 62%; max-width: 240px; height: auto; margin: 0 auto; border-radius: 10px; border: 1px solid var(--border); }
+    @media (min-width: 960px) { #coverCanvas { width: 100%; max-width: 320px; } }
+    .preview-tip { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+    h1 { font-size: 18px; margin: 0 0 16px; display: flex; align-items: center; justify-content: space-between; }
+    .badge-size { font-size: 11px; font-weight: 700; color: var(--primary); background: #fff1f2; padding: 4px 9px; border-radius: 99px; }
+    .field { margin-bottom: 15px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #3f3f46; }
+    .val-tag { font-weight: 600; color: var(--primary); font-size: 12px; }
+    input[type="text"], textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; font-family: inherit; background: #fafafa; color: var(--text); }
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); height: 28px; margin: 0; }
+    textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+    .pill { padding: 7px 11px; border-radius: 99px; border: 1px solid var(--border); background: #fafafa; font-size: 13px; cursor: pointer; }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+    .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .theme-btn { padding: 10px 6px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .theme-btn.active { border-color: var(--primary); background: #fff1f2; color: var(--primary); }
+    .btn-download { width: 100%; padding: 15px; border: none; border-radius: 12px; background: var(--primary); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 6px; box-shadow: 0 4px 12px rgba(220,20,60,0.25); }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="preview-card">
-      <img id="previewImg" class="preview-img" alt="封面预览" />
-      <p class="preview-tip">下方修改即时同步 · 可点底部按钮下载或长按图片保存</p>
+      <canvas id="coverCanvas" width="1242" height="1660"></canvas>
+      <p class="preview-tip">下方修改实时同步 · 点击底部红色按钮保存 1242×1660 原图</p>
     </div>
-
     <div class="controls-card">
-      <h1>
-        <span>波兰观察日记 · 完整配置</span>
-        <span class="badge-size">1242 × 1660 PX</span>
-      </h1>
-
+      <h1><span>波兰观察日记 · 完整配置</span><span class="badge-size">1242 × 1660 PX</span></h1>
       <div class="field">
         <label>1. 视觉主题</label>
         <div class="theme-row" id="themeGroup">
@@ -219,9 +51,8 @@
           <button type="button" class="theme-btn" data-theme="navy">深度情报深蓝</button>
         </div>
       </div>
-
       <div class="field">
-        <label>2. 新闻类别标签（点选或直接修改文字）</label>
+        <label>2. 新闻类别标签（点选或修改文字）</label>
         <div class="pill-group" id="categoryGroup">
           <div class="pill active" data-cat="留学与移民政策">留学与移民政策</div>
           <div class="pill" data-cat="经济与物价">经济与物价</div>
@@ -232,239 +63,135 @@
         </div>
         <input type="text" id="categoryInput" value="留学与移民政策" />
       </div>
-
       <div class="field row-2">
-        <div>
-          <label>3. 期数与日期</label>
-          <input type="text" id="issueInput" value="Vol. 01 · 2026.12.05" />
-        </div>
-        <div>
-          <label>4. 系列主标题</label>
-          <input type="text" id="mainTitleInput" value="波兰观察日记" />
-        </div>
+        <div><label>3. 期数与日期</label><input type="text" id="issueInput" value="Vol. 01 · 2026.12.05" /></div>
+        <div><label>4. 系列主标题</label><input type="text" id="mainTitleInput" value="波兰观察日记" /></div>
       </div>
-
+      <div class="field"><label>5. 英文副报头</label><input type="text" id="enSubInput" value="POLAND OBSERVATION DIARY  //  LOCAL INTEL" /></div>
       <div class="field">
-        <label>5. 英文副报头</label>
-        <input type="text" id="enSubInput" value="POLAND OBSERVATION DIARY  //  LOCAL INTEL" />
-      </div>
-
-      <div class="field">
-        <label>6. 本期核心副标题（支持 【】 高亮与手动换行）</label>
+        <label>6. 本期核心副标题（支持 【】 高亮与换行）</label>
         <textarea id="subtitleInput">波兰【居留卡】审批新变化
 留学生续卡避坑指南</textarea>
-        <div class="hint">用 【 】 包裹核心词自动高亮；按回车键可自由控制换行位置。</div>
+        <div class="hint">用 【 】 包裹关键词自动高亮；按回车键可手动换行。</div>
       </div>
-
       <div class="field">
-        <label>
-          <span>7. 副标题字号微调</span>
-          <span class="val-tag" id="fontSizeVal">96 px</span>
-        </label>
+        <label><span>7. 副标题字号微调</span><span class="val-tag" id="fontSizeVal">96 px</span></label>
         <input type="range" id="fontSizeInput" min="64" max="124" step="2" value="96" />
       </div>
-
       <div class="field row-2">
-        <div>
-          <label>8. 底部左侧签名</label>
-          <input type="text" id="footerInput" value="波兰留学DIY · 在波生活一手情报" />
-        </div>
-        <div>
-          <label>底部右侧角标</label>
-          <input type="text" id="badgeInput" value="XHS SERIES" />
-        </div>
+        <div><label>8. 底部左侧签名</label><input type="text" id="footerInput" value="波兰留学DIY · 在波生活一手情报" /></div>
+        <div><label>底部右侧角标</label><input type="text" id="badgeInput" value="XHS SERIES" /></div>
       </div>
-
       <button type="button" class="btn-download" id="downloadBtn">下载高清 PNG 封面</button>
     </div>
   </div>
-
-  <canvas id="coverCanvas" width="1242" height="1660"></canvas>
-
   <script>
     const THEMES = {
-      poland: {
-        bg: "#F8F7F4",
-        cardBg: "#FFFFFF",
-        border: "#1A1A1A",
-        accent: "#DC143C",
-        titleColor: "#141414",
-        subColor: "#1F1F1F",
-        hlBg: "#DC143C",
-        hlText: "#FFFFFF",
-        muted: "#666666",
-        tagBg: "#DC143C",
-        tagText: "#FFFFFF"
-      },
-      cream: {
-        bg: "#F3ECE1",
-        cardBg: "#FAF6F0",
-        border: "#3B2F2F",
-        accent: "#C85A32",
-        titleColor: "#2B211E",
-        subColor: "#2B211E",
-        hlBg: "#F4D35E",
-        hlText: "#1F1A17",
-        muted: "#7A6A63",
-        tagBg: "#2B211E",
-        tagText: "#FAF6F0"
-      },
-      navy: {
-        bg: "#0B1120",
-        cardBg: "#111827",
-        border: "#334155",
-        accent: "#F59E0B",
-        titleColor: "#F8FAFC",
-        subColor: "#F1F5F9",
-        hlBg: "#F59E0B",
-        hlText: "#0F172A",
-        muted: "#94A3B8",
-        tagBg: "#F59E0B",
-        tagText: "#0F172A"
-      }
+      poland: { bg: "#F8F7F4", cardBg: "#FFFFFF", border: "#1A1A1A", accent: "#DC143C", titleColor: "#141414", subColor: "#1F1F1F", hlBg: "#DC143C", hlText: "#FFFFFF", muted: "#666666", tagBg: "#DC143C", tagText: "#FFFFFF" },
+      cream:  { bg: "#F3ECE1", cardBg: "#FAF6F0", border: "#3B2F2F", accent: "#C85A32", titleColor: "#2B211E", subColor: "#2B211E", hlBg: "#F4D35E", hlText: "#1F1A17", muted: "#7A6A63", tagBg: "#2B211E", tagText: "#FAF6F0" },
+      navy:   { bg: "#0B1120", cardBg: "#111827", border: "#334155", accent: "#F59E0B", titleColor: "#F8FAFC", subColor: "#F1F5F9", hlBg: "#F59E0B", hlText: "#0F172A", muted: "#94A3B8", tagBg: "#F59E0B", tagText: "#0F172A" }
     };
-
     let currentTheme = "poland";
-
     const canvas = document.getElementById("coverCanvas");
     const ctx = canvas.getContext("2d");
-    const previewImg = document.getElementById("previewImg");
-    const categoryInput = document.getElementById("categoryInput");
-    const issueInput = document.getElementById("issueInput");
-    const mainTitleInput = document.getElementById("mainTitleInput");
-    const enSubInput = document.getElementById("enSubInput");
-    const subtitleInput = document.getElementById("subtitleInput");
-    const fontSizeInput = document.getElementById("fontSizeInput");
-    const fontSizeVal = document.getElementById("fontSizeVal");
-    const footerInput = document.getElementById("footerInput");
-    const badgeInput = document.getElementById("badgeInput");
+    const $ = id => document.getElementById(id);
 
-    function parseSegments(raw) {
-      const parts = raw.split(/(【[^】]+】)/g).filter(Boolean);
-      return parts.map(p => {
-        if (p.startsWith("【") && p.endsWith("】")) {
-          return { text: p.slice(1, -1), highlight: true };
-        }
-        return { text: p, highlight: false };
-      });
-    }
-
-    function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
 
     function renderCover() {
-      const t = THEMES[currentTheme];
-      const W = canvas.width;
-      const H = canvas.height;
+      const t = THEMES[currentTheme], W = 1242, H = 1660, pad = 64, innerX = 120, innerW = W - 240;
+      ctx.fillStyle = t.bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = t.cardBg; ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+      ctx.strokeStyle = t.border; ctx.lineWidth = 5; ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+      ctx.fillStyle = t.accent; ctx.fillRect(pad, pad, W - pad * 2, 22);
 
-      ctx.fillStyle = t.bg;
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = t.muted; ctx.font = "700 34px -apple-system, 'PingFang SC', sans-serif"; ctx.textBaseline = "middle";
+      ctx.fillText($("issueInput").value.trim() || "Vol. 01", innerX, pad + 92);
 
-      const pad = 64;
-      ctx.fillStyle = t.cardBg;
-      ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
-      ctx.strokeStyle = t.border;
-      ctx.lineWidth = 5;
-      ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
-
-      ctx.fillStyle = t.accent;
-      ctx.fillRect(pad, pad, W - pad * 2, 22);
-
-      const innerX = pad + 56;
-      const innerW = W - (pad + 56) * 2;
-
-      // Issue & Date
-      ctx.fillStyle = t.muted;
-      ctx.font = "700 34px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
-      ctx.textBaseline = "middle";
-      ctx.fillText(issueInput.value.trim() || "Vol. 01", innerX, pad + 92);
-
-      // Category Tag
-      const catStr = categoryInput.value.trim();
+      const catStr = $("categoryInput").value.trim();
       if (catStr) {
-        ctx.font = "700 30px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
-        const catText = "# " + catStr;
-        const catW = ctx.measureText(catText).width + 44;
-        const catH = 56;
-        const catX = innerX + innerW - catW;
-        const catY = pad + 92 - catH / 2;
-        ctx.fillStyle = t.tagBg;
-        roundRect(ctx, catX, catY, catW, catH, 12);
-        ctx.fill();
-        ctx.fillStyle = t.tagText;
-        ctx.fillText(catText, catX + 22, pad + 93);
+        ctx.font = "700 30px -apple-system, 'PingFang SC', sans-serif";
+        const catText = "# " + catStr, catW = ctx.measureText(catText).width + 44, catX = innerX + innerW - catW;
+        ctx.fillStyle = t.tagBg; roundRect(catX, pad + 64, catW, 56, 12); ctx.fill();
+        ctx.fillStyle = t.tagText; ctx.fillText(catText, catX + 22, pad + 93);
       }
 
-      // Divider 1
-      ctx.strokeStyle = t.border;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(innerX, pad + 150);
-      ctx.lineTo(innerX + innerW, pad + 150);
-      ctx.stroke();
+      ctx.strokeStyle = t.border; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(innerX, pad + 150); ctx.lineTo(innerX + innerW, pad + 150); ctx.stroke();
 
-      // Main Title
-      const mainTitle = mainTitleInput.value.trim() || "波兰观察日记";
-      const mainFontSize = mainTitle.length <= 6 ? 132 : (mainTitle.length <= 8 ? 108 : 88);
-      ctx.fillStyle = t.titleColor;
-      ctx.font = `900 ${mainFontSize}px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif`;
-      ctx.textBaseline = "top";
+      const mainTitle = $("mainTitleInput").value.trim() || "波兰观察日记";
+      const mainSize = mainTitle.length <= 6 ? 132 : (mainTitle.length <= 8 ? 108 : 88);
+      ctx.fillStyle = t.titleColor; ctx.font = `900 ${mainSize}px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif`; ctx.textBaseline = "top";
       ctx.fillText(mainTitle, innerX - 4, pad + 188);
 
-      // English Sub-masthead
-      ctx.fillStyle = t.accent;
-      ctx.font = "800 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-      ctx.fillText(enSubInput.value.trim(), innerX, pad + 352);
+      ctx.fillStyle = t.accent; ctx.font = "800 30px -apple-system, 'Segoe UI', sans-serif";
+      ctx.fillText($("enSubInput").value.trim(), innerX, pad + 352);
 
-      // Thick Double Rule
-      ctx.fillStyle = t.border;
-      ctx.fillRect(innerX, pad + 412, innerW, 10);
-      ctx.fillStyle = t.accent;
-      ctx.fillRect(innerX, pad + 430, 220, 10);
+      ctx.fillStyle = t.border; ctx.fillRect(innerX, pad + 412, innerW, 10);
+      ctx.fillStyle = t.accent; ctx.fillRect(innerX, pad + 430, 220, 10);
 
-      // Center Subtitle
-      const rawSub = subtitleInput.value || "请输入本期核心副标题";
-      const fontSize = parseInt(fontSizeInput.value, 10) || 96;
-      fontSizeVal.textContent = fontSize + " px";
+      const fontSize = parseInt($("fontSizeInput").value, 10) || 96;
+      $("fontSizeVal").textContent = fontSize + " px";
       const lineHeight = Math.round(fontSize * 1.44);
-      ctx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif`;
+      ctx.font = `900 ${fontSize}px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif`;
 
-      const segments = parseSegments(rawSub);
-      const lines = [[]];
-      let curW = 0;
-
-      segments.forEach(seg => {
-        const padX = seg.highlight ? 28 : 0;
-        for (const ch of seg.text) {
-          if (ch === "\n") {
-            lines.push([]);
-            curW = 0;
-            continue;
-          }
+      const parts = ($("subtitleInput").value || "请输入副标题").split(/(【[^】]+】)/g).filter(Boolean);
+      const lines = [[]]; let curW = 0;
+      parts.forEach(p => {
+        const hl = p.startsWith("【") && p.endsWith("】"), txt = hl ? p.slice(1, -1) : p, padX = hl ? 28 : 0;
+        for (const ch of txt) {
+          if (ch === "\n") { lines.push([]); curW = 0; continue; }
           const chW = ctx.measureText(ch).width;
-          if (curW + chW + padX > innerW && lines[lines.length - 1].length > 0) {
-            lines.push([]);
-            curW = 0;
-          }
-          const currentLine = lines[lines.length - 1];
-          const lastToken = currentLine[currentLine.length - 1];
-          if (lastToken && lastToken.highlight === seg.highlight) {
-            lastToken.text += ch;
-          } else {
-            currentLine.push({
-              text: ch,
-              highlight: seg.highlight
-            });
-          }
-          curW += chW + (seg.highlight && (!lastToken || !lastToken.highlight) ? 28 : 0);
+          if (curW + chW + padX > innerW && lines[lines.length - 1].length > 0) { lines.push([]); curW = 0; }
+          const line = lines[lines.length - 1], last = line[line.length - 1];
+          if (last && last.hl === hl) last.text += ch; else line.push({ text: ch, hl });
+          curW += chW + (hl && (!last || !last.hl) ? 28 : 0);
         }
       });
 
-      const totalText
+      const startY = (pad + 470) + Math.max(20, ((H - pad - 170) - (pad + 470) - lines.length * lineHeight) / 2);
+      ctx.textBaseline = "middle";
+      lines.forEach((line, idx) => {
+        let drawX = innerX; const centerY = startY + idx * lineHeight + lineHeight / 2;
+        line.forEach(tok => {
+          const w = ctx.measureText(tok.text).width;
+          if (tok.hl) {
+            ctx.fillStyle = t.hlBg; roundRect(drawX, centerY - (fontSize + 24) / 2, w + 28, fontSize + 24, 14); ctx.fill();
+            ctx.fillStyle = t.hlText; ctx.fillText(tok.text, drawX + 14, centerY + 3); drawX += w + 36;
+          } else {
+            ctx.fillStyle = t.subColor; ctx.fillText(tok.text, drawX, centerY + 3); drawX += w;
+          }
+        });
+      });
+
+      const footerY = H - pad - 135;
+      ctx.strokeStyle = t.border; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(innerX, footerY); ctx.lineTo(innerX + innerW, footerY); ctx.stroke();
+      ctx.fillStyle = t.muted; ctx.font = "700 32px -apple-system, 'PingFang SC', sans-serif";
+      ctx.fillText($("footerInput").value.trim(), innerX, footerY + 62);
+      ctx.fillStyle = t.accent; ctx.font = "800 28px -apple-system, 'Segoe UI', sans-serif";
+      const badge = $("badgeInput").value.trim();
+      ctx.fillText(badge, innerX + innerW - ctx.measureText(badge).width, footerY + 62);
+    }
+
+    document.querySelectorAll("#themeGroup .theme-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#themeGroup .theme-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); currentTheme = b.dataset.theme; renderCover();
+    });
+    document.querySelectorAll("#categoryGroup .pill").forEach(p => p.onclick = () => {
+      document.querySelectorAll("#categoryGroup .pill").forEach(x => x.classList.remove("active"));
+      p.classList.add("active"); $("categoryInput").value = p.dataset.cat; renderCover();
+    });
+    ["categoryInput","issueInput","mainTitleInput","enSubInput","subtitleInput","fontSizeInput","footerInput","badgeInput"].forEach(id => $(id).oninput = renderCover);
+
+    $("downloadBtn").onclick = () => {
+      const name = `波兰观察日记_${($("issueInput").value.trim() || "cover").replace(/[^a-zA-Z0-9\u4e00-\u9fa5_-]/g, "_")}.png`;
+      canvas.toBlob(blob => {
+        const a = document.createElement("a"); a.download = name; a.href = URL.createObjectURL(blob); a.click();
+      }, "image/png");
+    };
+    renderCover();
+  </script>
+</body>
+</html>
