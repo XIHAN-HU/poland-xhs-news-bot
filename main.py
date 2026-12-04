@@ -10,9 +10,18 @@ DEEPSEEK_API_KEY = os.environ["DEEPSEEK_API_KEY"]
 TG_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TG_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
-client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url="https://api.deepseek.com")
+client = OpenAI(
+    api_key=DEEPSEEK_API_KEY,
+    base_url="https://api.deepseek.com",
+    timeout=60.0
+)
 
-# 2. 六大垂直领域 RSS 源
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8"
+}
+
+# 2. 六大垂直领域 RSS 源（已替换稳定的 PAP 子站源）
 RSS_FEEDS = {
     "留学与移民政策": [
         "https://naukawpolsce.pl/rss.xml",
@@ -28,7 +37,7 @@ RSS_FEEDS = {
     ],
     "政治与欧盟": [
         "https://notesfrompoland.com/feed/",
-        "https://www.pap.pl/rss.xml"
+        "https://samorzad.pap.pl/rss.xml"
     ],
     "物流与基础设施": [
         "https://news.google.com/rss/search?q=CPK+OR+PKP+OR+infrastruktura+OR+logistyka+Polska&hl=pl&gl=PL&ceid=PL:pl"
@@ -56,8 +65,11 @@ def fetch_new_articles(seen_set):
     new_items = []
     for category, urls in RSS_FEEDS.items():
         for url in urls:
+            print(f"Fetching [{category}]: {url}", flush=True)
             try:
-                feed = feedparser.parse(url)
+                resp = requests.get(url, headers=HEADERS, timeout=10)
+                resp.raise_for_status()
+                feed = feedparser.parse(resp.content)
                 for entry in feed.entries[:4]:
                     link = entry.get("link", "")
                     if link and link not in seen_set:
@@ -70,7 +82,7 @@ def fetch_new_articles(seen_set):
                             "link": link
                         })
             except Exception as e:
-                print(f"Error fetching {url}: {e}")
+                print(f"Skipped {url} due to error: {e}", flush=True)
     return new_items
 
 SYSTEM_PROMPT = """你是一名拥有10万粉丝的【波兰留学DIY与生活】小红书博主兼新闻编辑。
@@ -101,6 +113,7 @@ def analyze_with_deepseek(articles):
         return "NO_NEWS"
     batch = articles[:25]
     user_content = json.dumps(batch, ensure_ascii=False, indent=2)
+    print(f"Sending {len(batch)} articles to DeepSeek...", flush=True)
     response = client.chat.completions.create(
         model="deepseek-chat",
         messages=[
@@ -113,7 +126,7 @@ def analyze_with_deepseek(articles):
 
 def send_telegram(text):
     if not text or text == "NO_NEWS":
-        print("No high-value news in this cycle.")
+        print("No high-value news in this cycle.", flush=True)
         return
     url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
     chunks = [text[i:i+3800] for i in range(0, len(text), 3800)]
@@ -124,17 +137,18 @@ def send_telegram(text):
             "parse_mode": "HTML",
             "disable_web_page_preview": True
         }
-        res = requests.post(url, json=payload)
-        print("Telegram status:", res.status_code)
+        res = requests.post(url, json=payload, timeout=15)
+        print("Telegram status:", res.status_code, flush=True)
         if res.status_code != 200:
-            print("Telegram response:", res.text)
+            print("Telegram response:", res.text, flush=True)
         time.sleep(1)
 
 if __name__ == "__main__":
     seen = load_seen()
     articles = fetch_new_articles(seen)
-    print(f"Fetched {len(articles)} new articles.")
+    print(f"Fetched {len(articles)} new articles.", flush=True)
     if articles:
         digest = analyze_with_deepseek(articles)
         send_telegram(digest)
     save_seen(seen)
+    print("Done!", flush=True)
