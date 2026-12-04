@@ -17,41 +17,61 @@
       --grid: rgba(0, 0, 0, 0.04);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
       margin: 0;
-      padding: 12px;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
       background: var(--ui-bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
     .wrap {
+      width: 100%;
       max-width: 1080px;
       margin: 0 auto;
+      padding: 12px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
     }
     @media (min-width: 920px) {
-      body { padding: 24px; }
-      .wrap { grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+      .wrap {
+        padding: 24px;
+        grid-template-columns: 360px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
     }
     .panel {
+      min-width: 0;
+      width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 14px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.04);
     }
     .stage-box {
-      width: 100%;
-      max-width: 340px;
+      width: 210px;
+      height: 281px;
       margin: 0 auto;
       position: relative;
       overflow: hidden;
-      border-radius: 14px;
+      border-radius: 10px;
     }
-    /* 1242 x 1660 原生画布级DOM排版 */
+    @media (min-width: 920px) {
+      .stage-box {
+        width: 320px;
+        height: 428px;
+        border-radius: 14px;
+      }
+    }
     #coverDom {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 1242px;
       height: 1660px;
       transform-origin: top left;
@@ -66,7 +86,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
     }
     .banner {
       background: var(--accent);
@@ -174,11 +193,10 @@
     .foot-left { color: var(--muted); }
     .foot-right { color: var(--accent); }
 
-    /* 表单控制区 */
-    .tip { text-align: center; font-size: 12px; color: #71717a; margin: 10px 0 0; }
-    h2 { font-size: 17px; margin: 0 0 14px; display: flex; justify-content: space-between; align-items: center; }
+    .tip { text-align: center; font-size: 12px; color: #71717a; margin: 8px 0 0; }
+    h2 { font-size: 16px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
     .sz-badge { font-size: 11px; color: var(--accent); background: #fff1f2; padding: 3px 8px; border-radius: 99px; }
-    .fg { margin-bottom: 14px; }
+    .fg { margin-bottom: 13px; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #3f3f46; }
     input[type="text"], textarea {
@@ -186,11 +204,11 @@
       border-radius: 10px; font-size: 15px; font-family: inherit; background: #fafafa;
     }
     input:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
-    textarea { min-height: 76px; line-height: 1.45; resize: vertical; }
+    textarea { min-height: 74px; line-height: 1.45; resize: vertical; }
     input[type="range"] { width: 100%; accent-color: var(--accent); }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .pill {
-      padding: 6px 11px; border-radius: 99px; border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 99px; border: 1px solid var(--border);
       background: #fafafa; font-size: 12px; cursor: pointer;
     }
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
@@ -201,7 +219,7 @@
     }
     .tbtn.active { border-color: var(--accent); background: #fff1f2; color: var(--accent); }
     .dl-btn {
-      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
       background: var(--accent); color: #fff; font-size: 16px; font-weight: 800;
       cursor: pointer; margin-top: 6px; box-shadow: 0 4px 12px rgba(220,20,60,0.25);
     }
@@ -236,7 +254,7 @@
             <div class="takeaways-box">
               <div class="tk-bar"></div>
               <div class="tk-content">
-                <div class="tk-head" id="vTkHead">KEY TAKEAWAYS · 本期情报速览</div>
+                <div class="tk-head">KEY TAKEAWAYS · 本期情报速览</div>
                 <div class="tk-item"><span class="tk-num">01</span><span id="vPt1">省督府积压审核周期最新变化</span></div>
                 <div class="tk-item"><span class="tk-num">02</span><span id="vPt2">医疗保险与资金证明补充要求</span></div>
                 <div class="tk-item"><span class="tk-num">03</span><span id="vPt3">在波留学生避坑与时间规划建议</span></div>
@@ -249,7 +267,7 @@
           </div>
         </div>
       </div>
-      <p class="tip">1:1 原版视觉还原 · 修改下方内容实时同步</p>
+      <p class="tip">修改下方内容实时同步 · 导出仍为 1242×1660 原图</p>
     </div>
 
     <div class="panel">
@@ -276,7 +294,7 @@
       </div>
       <div class="fg row2">
         <div><label>期数与日期</label><input type="text" id="inIssue" value="Vol. 01 · 2026.12.05" /></div>
-        <div><label>主标题 / 右上角标</label><input type="text" id="inTitle" value="波兰观察日记" /></div>
+        <div><label>主标题</label><input type="text" id="inTitle" value="波兰观察日记" /></div>
       </div>
       <div class="fg">
         <label>核心大标题（用 【】 包裹重点词自动红字+粉底高亮）</label>
@@ -313,9 +331,8 @@
 
     function scaleStage() {
       const box = $("stageBox"), dom = $("coverDom");
-      const s = box.clientWidth / 1242;
+      const s = box.offsetWidth / 1242;
       dom.style.transform = `scale(${s})`;
-      box.style.height = Math.round(1660 * s) + "px";
     }
     window.addEventListener("resize", scaleStage);
 
@@ -340,77 +357,72 @@
       const raw = $("inHeadline").value;
       const html = raw.split(/(【[^】]+】)/g).map(part => {
         if (part.startsWith("【") && part.endsWith("】")) {
-          return `<span class="hl">${escHtml(part)}</span>`;
+          return `<span class="hl">${escHtml(part)}</span>`; } return escHtml(part); }).join(""); $("vHeadline").innerHTML = html; scaleStage(); }  document.querySelectorAll("#themeBox .tbtn").forEach(btn => btn.onclick = () => { document.querySelectorAll("#themeBox .tbtn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); curPal = PALETTES[btn.dataset.t]; document.documentElement.style.setProperty("--accent", curPal.accent); document.documentElement.style.setProperty("--hl-bar", curPal.hl); document.documentElement.style.setProperty("--paper", curPal.paper); document.documentElement.style.setProperty("--ink", curPal.ink); });  document.querySelectorAll("#catPills .pill").forEach(p => p.onclick = () => { document.querySelectorAll("#catPills .pill").forEach(x => x.classList.remove("active")); p.classList.add("active"); $("inCat").value = p.dataset.c; syncPreview(); });  ["inCat","inIssue","inTitle","inHeadline","inSize","inPt1","inPt2","inPt3","inFootL","inFootR"].forEach(id => { $(id).addEventListener("input", syncPreview); });  function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }  $("dlBtn").onclick = () => { const c = $("expCanvas"), ctx = c.getContext("2d"), W = 1242, H = 1660; ctx.clearRect(0, 0, W, H); ctx.save(); rrect(ctx, 3, 3, W - 6, H - 6, 44); ctx.fillStyle = curPal.paper; ctx.fill(); ctx.clip();  ctx.strokeStyle = "rgba(0,0,0,0.04)"; ctx.lineWidth = 2; for (let gx = 0; gx < W; gx += 46) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); } for (let gy = 0; gy < H; gy += 46) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }  rrect(ctx, 56, 52, W - 112, 186, 28); ctx.fillStyle = curPal.accent; ctx.fill(); rrect(ctx, 98, 92, 20, 53, 3); ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.fillStyle = "#b91c1c"; ctx.fillRect(98, 145, 20, 53); ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 2; rrect(ctx, 98, 92, 20, 106, 4); ctx.stroke();  ctx.fillStyle = "#ffffff"; ctx.textBaseline = "top"; ctx.font = "900 62px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.fillText($("inTitle").value \vert{}\vert{} "波兰观察日记", 142, 88); ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.font = "800 22px -apple-system, 'Segoe UI', sans-serif"; ctx.fillText("POLAND OBSERVATION DIARY", 144, 166);  rrect(ctx, W - 194, 88, 96, 46, 23); ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.fill(); ctx.fillStyle = "#ffffff"; ctx.font = "800 24px -apple-system, 'PingFang SC', sans-serif"; ctx.fillText("专栏", W - 170, 98);  ctx.fillStyle = curPal.ink; ctx.font = "800 31px -apple-system, 'PingFang SC', sans-serif"; ctx.fillText($("inIssue").value, 60, 284); const catTxt = "# " + $("inCat").value; ctx.font = "700 25px -apple-system, 'PingFang SC', sans-serif"; const cw = ctx.measureText(catTxt).width + 56; rrect(ctx, W - 60 - cw, 272, cw, 50, 25); ctx.fillStyle = curPal.ink; ctx.fill(); ctx.fillStyle = "#ffffff"; ctx.fillText(catTxt, W - 60 - cw + 28, 283);  ctx.strokeStyle = "#E2E0D8"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(60, 348); ctx.lineTo(W - 60, 348); ctx.stroke();  const sz = parseInt($("inSize").value, 10) \vert{}\vert{} 94, lh = Math.round(sz * 1.34); ctx.font = `900 ${sz}px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif`;
+      const parts = $("inHeadline").value.split(/(【[^】]+】)/g).filter(Boolean);
+      const lines = [[]]; let curW = 0, maxW = W - 120;
+      parts.forEach(p => {
+        const hl = p.startsWith("【") && p.endsWith("】");
+        for (const ch of p) {
+          if (ch === "\n") { lines.push([]); curW = 0; continue; }
+          const w = ctx.measureText(ch).width;
+          if (curW + w > maxW && lines[lines.length - 1].length > 0) { lines.push([]); curW = 0; }
+          const ln = lines[lines.length - 1], lst = ln[ln.length - 1];
+          if (lst && lst.hl === hl) lst.t += ch; else ln.push({ t: ch, hl });
+          curW += w;
         }
-        return escHtml(part);
-      }).join("");
-      $("vHeadline").innerHTML = html;
-      scaleStage();
-    }
+      });
+      let sy = 385 + Math.max(20, (790 - lines.length * lh) / 2);
+      lines.forEach((ln, i) => {
+        let dx = 60, cy = sy + i * lh;
+        ln.forEach(tok => {
+          const tw = ctx.measureText(tok.t).width;
+          if (tok.hl) {
+            ctx.fillStyle = curPal.hl;
+            rrect(ctx, dx - 2, cy + Math.round(sz * 0.62), tw + 4, Math.round(sz * 0.36), 6);
+            ctx.fill();
+            ctx.fillStyle = curPal.accent;
+          } else {
+            ctx.fillStyle = curPal.ink;
+          }
+          ctx.fillText(tok.t, dx, cy);
+          dx += tw;
+        });
+      });
 
-    document.querySelectorAll("#themeBox .tbtn").forEach(btn => btn.onclick = () => {
-      document.querySelectorAll("#themeBox .tbtn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      curPal = PALETTES[btn.dataset.t];
-      document.documentElement.style.setProperty("--accent", curPal.accent);
-      document.documentElement.style.setProperty("--hl-bar", curPal.hl);
-      document.documentElement.style.setProperty("--paper", curPal.paper);
-      document.documentElement.style.setProperty("--ink", curPal.ink);
-    });
+      rrect(ctx, 60, 1210, W - 120, 305, 26);
+      ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fill();
+      ctx.strokeStyle = "#E2E0D8"; ctx.lineWidth = 2; ctx.stroke();
+      rrect(ctx, 92, 1240, 8, 244, 4); ctx.fillStyle = curPal.accent; ctx.fill();
 
-    document.querySelectorAll("#catPills .pill").forEach(p => p.onclick = () => {
-      document.querySelectorAll("#catPills .pill").forEach(x => x.classList.remove("active"));
-      p.classList.add("active");
-      $("inCat").value = p.dataset.c;
-      syncPreview();
-    });
+      ctx.fillStyle = curPal.accent; ctx.font = "800 24px -apple-system, 'PingFang SC', sans-serif";
+      ctx.fillText("KEY TAKEAWAYS · 本期情报速览", 124, 1242);
+      const pts = [$("inPt1").value, $("inPt2").value, $("inPt3").value];
+      pts.forEach((pt, idx) => {
+        const py = 1296 + idx * 62;
+        ctx.fillStyle = "#3F3F46"; ctx.font = "800 30px -apple-system, monospace";
+        ctx.fillText("0" + (idx + 1), 124, py);
+        ctx.fillStyle = curPal.ink; ctx.font = "800 30px -apple-system, 'PingFang SC', sans-serif";
+        ctx.fillText(pt, 180, py);
+      });
 
-    ["inCat","inIssue","inTitle","inHeadline","inSize","inPt1","inPt2","inPt3","inFootL","inFootR"].forEach(id => {
-      $(id).addEventListener("input", syncPreview);
-    });
+      ctx.fillStyle = "#52525B"; ctx.font = "800 25px -apple-system, 'PingFang SC', sans-serif";
+      ctx.fillText($("inFootL").value, 60, 1564);
+      const fr = $("inFootR").value;
+      ctx.fillStyle = curPal.accent;
+      ctx.fillText(fr, W - 60 - ctx.measureText(fr).width, 1564);
 
-    function rrect(ctx, x, y, w, h, r) {
-      ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r);
-      ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
-    }
+      ctx.restore();
+      ctx.strokeStyle = curPal.ink; ctx.lineWidth = 6; rrect(ctx, 3, 3, W - 6, H - 6, 44); ctx.stroke();
 
-    $("dlBtn").onclick = () => {
-      const c = $("expCanvas"), ctx = c.getContext("2d"), W = 1242, H = 1660;
-      ctx.clearRect(0, 0, W, H);
-      ctx.save();
-      rrect(ctx, 3, 3, W - 6, H - 6, 44);
-      ctx.fillStyle = curPal.paper; ctx.fill();
-      ctx.clip();
+      c.toBlob(b => {
+        const a = document.createElement("a");
+        a.download = `波兰观察日记_${($("inIssue").value || "cover").replace(/[^a-zA-Z0-9\u4e00-\u9fa5_-]/g, "_")}.png`;
+        a.href = URL.createObjectURL(b);
+        a.click();
+      }, "image/png");
+    };
 
-      // Grid background
-      ctx.strokeStyle = "rgba(0,0,0,0.04)"; ctx.lineWidth = 2;
-      for (let gx = 0; gx < W; gx += 46) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
-      for (let gy = 0; gy < H; gy += 46) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
-
-      // Red Header Banner
-      rrect(ctx, 56, 52, W - 112, 186, 28); ctx.fillStyle = curPal.accent; ctx.fill();
-      rrect(ctx, 98, 92, 20, 53, 3); ctx.fillStyle = "#ffffff"; ctx.fill();
-      ctx.fillStyle = "#b91c1c"; ctx.fillRect(98, 145, 20, 53);
-      ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 2; rrect(ctx, 98, 92, 20, 106, 4); ctx.stroke();
-
-      ctx.fillStyle = "#ffffff"; ctx.textBaseline = "top";
-      ctx.font = "900 62px -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif";
-      ctx.fillText($("inTitle").value || "波兰观察日记", 142, 88);
-      ctx.fillStyle = "rgba(255,255,255,0.88)"; ctx.font = "800 22px -apple-system, 'Segoe UI', sans-serif";
-      ctx.fillText("POLAND OBSERVATION DIARY", 144, 166);
-
-      rrect(ctx, W - 194, 88, 96, 46, 23); ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.font = "800 24px -apple-system, 'PingFang SC', sans-serif";
-      ctx.fillText("专栏", W - 170, 98);
-
-      // Meta row
-      ctx.fillStyle = curPal.ink; ctx.font = "800 31px -apple-system, 'PingFang SC', sans-serif";
-      ctx.fillText($("inIssue").value, 60, 284);
-      const catTxt = "# " + $("inCat").value;
-      ctx.font = "700 25px -apple-system, 'PingFang SC', sans-serif";
-      const cw = ctx.measureText(catTxt).width + 56;
-      rrect(ctx, W - 60 - cw, 272, cw, 50, 25); ctx.fillStyle = curPal.ink; ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.fillText(catTxt, W - 60 - cw + 28, 283);
-
-      ctx.strokeStyle = "#E2E0D8"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(60, 348); ctx.lineTo(W
+    syncPreview();
+  </script>
+</body>
+</html>
