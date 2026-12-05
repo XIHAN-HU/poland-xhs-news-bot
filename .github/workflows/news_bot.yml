@@ -2,16 +2,33 @@ name: Poland XHS News Bot
 
 on:
   schedule:
-    # 波兰冬季时间 (CET, UTC+1) 早上 08:00 = UTC 07:00
-    # 1-31/2 表示从每月1日、3日、5日（明天）起每两天执行一次
-    - cron: '0 7 1-31/2 * *'
+    # GitHub Actions cron 使用 UTC
+    # 16:00 UTC = 夏令时 18:00；17:00 UTC = 冬令时 18:00
+    - cron: '0 16 * * *'
+    - cron: '0 17 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  check-time:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Check Europe/Warsaw time
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Europe/Warsaw date +%H)" = "18" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   run-news-bot:
+    needs: check-time
+    if: needs.check-time.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
