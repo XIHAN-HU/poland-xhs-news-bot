@@ -2,10 +2,10 @@ name: Poland XHS News Bot
 
 on:
   schedule:
-    # GitHub Actions cron 使用 UTC
-    # 16:00 UTC = 夏令时 18:00；17:00 UTC = 冬令时 18:00
-    - cron: '0 16 * * *'
-    - cron: '0 17 * * *'
+    # 错开整点，降低 GitHub schedule 丢单概率
+    # 16:07 UTC = 夏令时 18:07；17:07 UTC = 冬令时 18:07
+    - cron: '7 16 * * *'
+    - cron: '7 17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,10 +17,23 @@ jobs:
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}
     steps:
-      - name: Check Europe/Warsaw time
+      - name: Check Europe/Warsaw DST
         id: check
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Europe/Warsaw date +%H)" = "18" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          offset="$(TZ=Europe/Warsaw date +%z)"
+
+          case "${{ github.event.schedule }}" in
+            "7 16 * * *") expected="+0200" ;;
+            "7 17 * * *") expected="+0100" ;;
+            *) expected="" ;;
+          esac
+
+          if [ "$offset" = "$expected" ]; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=false" >> "$GITHUB_OUTPUT"
